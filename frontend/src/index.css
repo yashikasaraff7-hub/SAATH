@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    background-color: #F8F5EF;
+    color: #14213D;
+  }
+}
+
+@layer components {
+  .saath-card {
+    @apply bg-white rounded-2xl border border-[#14213D]/8 shadow-card transition-all duration-200;
+  }
+
+  .saath-card-hover {
+    @apply saath-card hover:shadow-soft hover:-translate-y-0.5 hover:border-[#14213D]/15;
+  }
+
+  .saath-input {
+    @apply w-full rounded-xl border border-[#14213D]/15 bg-[#F8F5EF]/50 px-4 py-2.5 text-sm text-[#14213D] placeholder:text-[#14213D]/40 focus:border-[#14213D] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#A8DADC]/50 transition-all;
+  }
+
+  .saath-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-[#14213D] px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-[#1F3158] active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed transition-all;
+  }
+
+  .saath-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-[#14213D]/15 bg-white px-5 py-2.5 text-sm font-semibold text-[#14213D] hover:bg-[#F8F5EF] active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed transition-all;
+  }
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(20, 33, 61, 0.16);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(20, 33, 61, 0.3);
+}
