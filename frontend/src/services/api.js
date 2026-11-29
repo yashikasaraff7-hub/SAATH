@@ -1,7 +1,11 @@
 import axios from 'axios';
 
+const configuredApiUrl = import.meta.env.VITE_API_URL?.trim();
+const apiUrl = configuredApiUrl || (import.meta.env.DEV ? '/api' : '');
+const productionApiUrlMissing = import.meta.env.PROD && (!apiUrl || apiUrl.startsWith('/'));
+
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || '/api',
+  baseURL: apiUrl || '/api',
   headers: {
     'Content-Type': 'application/json',
   },
@@ -10,6 +14,12 @@ const api = axios.create({
 
 api.interceptors.request.use(
   (config) => {
+    if (productionApiUrlMissing) {
+      return Promise.reject(
+        new Error('The production API URL is not configured. Set VITE_API_URL to your deployed backend URL, ending in /api.')
+      );
+    }
+
     const token = localStorage.getItem('saath_token');
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;

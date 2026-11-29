@@ -89,3 +89,16 @@ Open `http://localhost:5173` in your browser.
 ```bash
 npm run build
 ```
+
+## Deploy the Full App
+
+The Vercel frontend needs a separately deployed backend API. Deploy the backend with the included `render.yaml` Blueprint, then set these environment variables for the Render service:
+
+- `MONGODB_URI`: your MongoDB Atlas connection string.
+- `CORS_ORIGIN`: your Vercel site origin, for example `https://saath-frontend-uljq.vercel.app` (no trailing slash).
+
+Render generates `JWT_SECRET` from the Blueprint. Keep the Atlas connection string in Render's environment settings and do not commit it.
+
+In the Vercel project settings, set `VITE_API_URL` to the deployed Render service URL ending in `/api`, for example `https://saath-api.onrender.com/api`. Set it for the Production environment and redeploy the frontend because Vite embeds this value at build time. The API health check should then be available at `<Render service URL>/api/health`.
+
+For local development, keep `VITE_API_URL=/api`; Vite proxies API requests to `http://localhost:5001`.
