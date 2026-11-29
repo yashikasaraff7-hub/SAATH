@@ -5,9 +5,22 @@ const connectDatabase = async () => {
 
   mongoose.set('strictQuery', true);
 
-  const conn = await mongoose.connect(uri, {
-    serverSelectionTimeoutMS: 5000,
-  });
+  // Ensure Atlas SRV URIs without a "/dbname" path still use the "saath" database instead of "test"
+  let hasDbNameInUri = false;
+  try {
+    const normalized = uri.replace(/^mongodb\+srv:\/\//, 'https://').replace(/^mongodb:\/\//, 'http://');
+    const parsed = new URL(normalized);
+    hasDbNameInUri = Boolean(parsed.pathname && parsed.pathname !== '/');
+  } catch {
+    hasDbNameInUri = false;
+  }
+
+  const options = {
+    serverSelectionTimeoutMS: 10000,
+    ...(!hasDbNameInUri ? { dbName: process.env.MONGODB_DB_NAME || 'saath' } : {}),
+  };
+
+  const conn = await mongoose.connect(uri, options);
 
   console.log(`MongoDB connected: ${conn.connection.host}/${conn.connection.name}`);
   return conn;

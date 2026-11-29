@@ -45,7 +45,7 @@ Saath/
 
 ### 1. Prerequisites
 - Node.js 20+
-- MongoDB running locally on `mongodb://127.0.0.1:27017` (or a MongoDB Atlas URI)
+- MongoDB running locally, or a MongoDB Atlas cluster
 
 ### 2. Install Dependencies
 ```bash
@@ -53,7 +53,7 @@ npm run install:all
 ```
 
 ### 3. Configure Environment Variables
-Edit `backend/.env` (created from `backend/.env.example`):
+Copy `backend/.env.example` to `backend/.env`, then set your values. For a local MongoDB server, use:
 ```env
 PORT=5001
 NODE_ENV=development
@@ -67,6 +67,12 @@ AI_PROVIDER=gemini
 AI_API_KEY=your_api_key_here
 AI_MODEL=gemini-2.5-flash
 ```
+
+For MongoDB Atlas, replace `MONGODB_URI` with the connection string from your Atlas cluster, for example:
+```env
+MONGODB_URI=mongodb+srv://DB_USERNAME:DB_PASSWORD@cluster0.example.mongodb.net/saath?retryWrites=true&w=majority
+```
+Create a database user and allow your machine's IP address in Atlas Network Access. Replace the username, password, and cluster host with your Atlas values. If the password contains reserved URL characters, percent-encode them. Keep the real connection string in `backend/.env`; never commit it.
 
 ### 4. Start Backend & Frontend
 In terminal 1:
